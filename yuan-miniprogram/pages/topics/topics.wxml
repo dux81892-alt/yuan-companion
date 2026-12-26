@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="head">
+    <view class="head-brand">
+      <image class="head-avatar" src="/images/yu-an.jpg" mode="aspectFill" />
+      <view class="head-text">
+        <text class="head-title">屿安</text>
+        <text class="head-sub">一座能停靠的小岛</text>
+      </view>
+    </view>
+    <view class="head-actions">
+      <view class="head-action" bindtap="goAbout">关于</view>
+    </view>
+  </view>
+
+  <scroll-view class="list-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="intro">
+      <text class="intro-line">这里留着你们聊过的每一段，只存在这台手机里。点开旧话题接着说就好，不用从头再讲。</text>
+      <text class="intro-line">屿安是 AI 陪伴，不是医生或心理咨询师。遇到危险请拨 110 / 120 / 12356。</text>
+    </view>
+
+    <view class="section-title" wx:if="{{list.length > 0}}">聊过的话题</view>
+
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <image class="empty-avatar" src="/images/yu-an.jpg" mode="aspectFill" />
+      <text class="empty-title">还没有聊过</text>
+      <text class="empty-desc">想说什么，慢慢说就好。开一段新对话吧。</text>
+    </view>
+
+    <view class="topic-list">
+      <view wx:for="{{list}}" wx:key="id" class="topic-item" data-id="{{item.id}}" bindtap="openTopic">
+        <view class="topic-body">
+          <text class="topic-title">{{item.title}}</text>
+          <text class="topic-preview" wx:if="{{item.preview}}">{{item.preview}}</text>
+          <text class="topic-time">{{item.time}}</text>
+        </view>
+        <view class="topic-del" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="deleteTopic">删除</view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="new-bar">
+    <view class="new-btn" bindtap="newTopic">＋ 开一段新对话</view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-note">对话只存这台手机 · 屿安是 AI 陪伴，不是医生或心理咨询师</text>
+    <view class="footer-emergency" bindtap="openEmergency">紧急时</view>
+  </view>
+
+  <view wx:if="{{showEmergency}}" class="overlay overlay-bottom" bindtap="closeEmergency">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">紧急时，先找得到真人</text>
+        <view class="sheet-close" bindtap="closeEmergency">关闭</view>
+      </view>
+      <text class="sheet-desc">号码可能会变，打不通就拨 12356 或 110。先打给身边能马上过来的人，也很要紧。</text>
+      <view class="hotline-list">
+        <view wx:for="{{hotlines}}" wx:key="label" class="hotline-item">
+          <view class="hotline-info">
+            <text class="hotline-label">{{item.label}}</text>
+            <text class="hotline-note">{{item.note}}</text>
+          </view>
+          <view class="hotline-call" data-number="{{item.value}}" bindtap="callHotline">{{item.value}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/topics/topics",
+    "pages/chat/chat",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F7F5F0",
+    "navigationBarTitleText": "屿安",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F5F0"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

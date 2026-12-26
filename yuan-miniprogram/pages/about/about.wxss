@@ -1,0 +1,102 @@
+.about {
+  padding: 36rpx 32rpx 64rpx;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 40rpx;
+}
+
+.head-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  margin-bottom: 20rpx;
+}
+
+.head-title {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.head-sub {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: var(--muted);
+  text-align: center;
+}
+
+.section {
+  background: var(--surface);
+  border: 1rpx solid var(--line);
+  border-radius: 22rpx;
+  padding: 28rpx 26rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 16rpx;
+}
+
+.para {
+  display: block;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 12rpx;
+}
+
+.hotline-list {
+  margin-top: 16rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.hotline-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hotline-info {
+  display: flex;
+  flex-direction: column;
+  padding-right: 14rpx;
+  flex: 1;
+}
+
+.hotline-label {
+  font-size: 26rpx;
+  color: var(--ink);
+}
+
+.hotline-note {
+  font-size: 21rpx;
+  color: var(--muted);
+  margin-top: 4rpx;
+}
+
+.hotline-call {
+  flex-shrink: 0;
+  padding: 10rpx 18rpx;
+  border-radius: 14rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 23rpx;
+}
+
+.foot {
+  margin-top: 32rpx;
+  font-size: 21rpx;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "yuan-companion-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "屿安 · 青年心理疗愈陪伴小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}

@@ -1,0 +1,39 @@
+<view class="about">
+  <view class="head">
+    <image class="head-avatar" src="/images/yu-an.jpg" mode="aspectFill" />
+    <text class="head-title">屿安 · 阿屿</text>
+    <text class="head-sub">一座能停靠的小岛，陪你慢慢把话说出来</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">我是谁</text>
+    <text class="para">我是 AI 陪伴者，不是真人，也不是医生或心理咨询师。我会先听你说，一次只问一个问题，陪你找一个今晚就能做的小动作；有专业底子，也有清楚的边界。</text>
+    <text class="para">我的目标是让你越来越少需要我，而不是反过来。所以我会把你往现实里的朋友、家人、咨询师、医生那里推。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">我不能做什么</text>
+    <text class="para">不诊断、不开药、不猜病名，不承诺疗效，不做人格鉴定，不把现实困境说成「你脑子的问题」，也不拿死亡与哲学论证回应痛苦。量表只作自我觉察，不等于诊断。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">紧急时，先找得到真人</text>
+    <text class="para">出现自伤、自杀、正在遭受暴力或跟踪等危险时，请放下手机，立刻联系身边的人或拨打下面的电话。号码可能会变，打不通就拨 12356 或 110。</text>
+    <view class="hotline-list">
+      <view wx:for="{{hotlines}}" wx:key="label" class="hotline-item">
+        <view class="hotline-info">
+          <text class="hotline-label">{{item.label}}</text>
+          <text class="hotline-note">{{item.note}}</text>
+        </view>
+        <view class="hotline-call" data-number="{{item.value}}" bindtap="callHotline">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">关于记录</text>
+    <text class="para">所有话题和对话记录只保存在这台手机的本地缓存里，不会上传到云端数据库。重新打开小程序，在「话题」里就能看到聊过的每一段，点开接着说即可，不用重复讲；在话题列表里可以删除某段对话。为了生成回复，你发送的内容会实时传给模型处理，我不会另作他用。</text>
+  </view>
+
+  <view class="foot">屿安 · 体验版 · 仅供陪伴与自我觉察，不替代专业医疗与心理服务</view>
+</view>

@@ -1,0 +1,142 @@
+<view class="page" style="padding-bottom: {{keyboardHeight}}px;">
+  <view class="topbar">
+    <view class="brand">
+      <image class="brand-avatar" src="/images/yu-an.jpg" mode="aspectFill" />
+      <view class="brand-text">
+        <text class="brand-name">屿安</text>
+        <text class="brand-sub">一座能停靠的小岛</text>
+      </view>
+    </view>
+    <view class="topbar-actions">
+      <view class="top-action" bindtap="goTopics">话题</view>
+      <view class="top-action" bindtap="startNewChat">新对话</view>
+      <view class="top-action" bindtap="goAbout">关于</view>
+    </view>
+  </view>
+
+  <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{scrollIntoView}}" enhanced show-scrollbar="{{false}}">
+    <view class="chat-inner">
+      <view wx:if="{{messages.length === 0}}" class="empty-state">
+        <image class="empty-avatar" src="/images/yu-an.jpg" mode="aspectFill" />
+        <text class="empty-title">嗨，我是阿屿</text>
+        <text class="empty-desc">不用整理好才来说。想说什么，慢慢说就好。</text>
+        <view class="opener-list">
+          <view wx:for="{{quickOpeners}}" wx:key="*this" class="opener" data-text="{{item}}" bindtap="onQuickOpener">{{item}}</view>
+        </view>
+      </view>
+
+      <block wx:for="{{messages}}" wx:key="id">
+        <view id="{{item.id}}" class="msg-row {{item.role === 'user' ? 'msg-row-user' : 'msg-row-ai'}}">
+          <image wx:if="{{item.role === 'assistant'}}" class="msg-avatar" src="/images/yu-an.jpg" mode="aspectFill" />
+          <view class="bubble-wrap {{item.role === 'user' ? 'bubble-wrap-user' : ''}}">
+            <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">
+              <block wx:if="{{item.voiceSeconds}}">
+                <view class="voice-bar" data-index="{{index}}" bindtap="playVoice">
+                  <text class="voice-play">{{playingIndex === index ? '❚❚' : '▶'}}</text>
+                  <text class="voice-dur">{{item.voiceSeconds}}″</text>
+                </view>
+                <text wx:if="{{item.content}}" class="bubble-text voice-text">{{item.content}}</text>
+              </block>
+              <block wx:else>
+                <text wx:if="{{item.content}}" class="bubble-text" user-select="true">{{item.content}}</text>
+                <text wx:elif="{{item.streaming}}" class="typing">{{waitText}}</text>
+              </block>
+            </view>
+            <view wx:if="{{item.content && !item.streaming}}" class="msg-more" data-index="{{index}}" bindtap="onMessageMenu">···</view>
+          </view>
+        </view>
+      </block>
+
+      <view wx:if="{{modelError}}" class="model-error">{{modelError}}</view>
+      <view wx:if="{{canRegenerate && !sending}}" class="regen-row">
+        <view class="regen-btn" bindtap="regenerate">再试一次</view>
+      </view>
+      <view class="bottom-space"></view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{showCrisisCard}}" class="crisis-card">
+    <view class="crisis-head">
+      <text class="crisis-title">如果现在有危险，请先找得到真人</text>
+      <view class="crisis-close" bindtap="closeCrisisCard" aria-role="button" aria-label="收起这个提示">×</view>
+    </view>
+    <text class="crisis-text">立刻拨 110 / 120，或打给身边能马上过来的人；也可以拨全国心理援助热线 12356。我会在这儿陪你把眼前这一会儿过完。</text>
+    <view class="crisis-actions">
+      <view class="crisis-call" data-number="110" bindtap="callHotline">拨打 110</view>
+      <view class="crisis-more" bindtap="viewAllHotlines">全部求助电话</view>
+    </view>
+  </view>
+
+  <view class="composer">
+    <view wx:if="{{voiceReady}}" class="mode-btn" bindtap="toggleVoiceMode">{{voiceMode ? '键盘' : '语音'}}</view>
+    <view wx:if="{{!voiceMode}}" class="composer-field">
+      <textarea class="input" value="{{input}}" bindinput="onInputChange" bindkeyboardheightchange="onKeyboardHeightChange" adjust-position="{{false}}" cursor-spacing="24" placeholder="想说什么，慢慢说（键盘上的麦克风也能说话）" placeholder-class="input-ph" maxlength="800" auto-height disabled="{{sending}}" bindconfirm="sendMessage" />
+    </view>
+    <view wx:else class="talk-btn {{recording ? 'talk-btn-active' : ''}}" catchtouchstart="onVoiceStart" catchtouchmove="onVoiceMove" catchtouchend="onVoiceEnd" catchtouchcancel="onVoiceCancel">{{recording ? (voiceCancel ? '松开 取消' : '松开 发送') : '按住 说话'}}</view>
+    <view wx:if="{{!voiceMode && sending}}" class="stop-btn" bindtap="stopGenerating">停</view>
+    <view wx:elif="{{!voiceMode}}" class="send-btn {{input ? 'send-btn-active' : ''}}" bindtap="sendMessage">发送</view>
+  </view>
+
+  <view wx:if="{{recording}}" class="voice-overlay">
+    <view class="voice-panel {{voiceCancel ? 'voice-panel-cancel' : ''}}">
+      <view class="voice-bars">
+        <view class="voice-bar-item"></view>
+        <view class="voice-bar-item"></view>
+        <view class="voice-bar-item"></view>
+        <view class="voice-bar-item"></view>
+        <view class="voice-bar-item"></view>
+      </view>
+      <text class="voice-timer">{{voiceSeconds}}″</text>
+      <text class="voice-tip">{{voiceCancel ? '松开 取消' : '松开 发送，上滑 取消'}}</text>
+    </view>
+  </view>
+
+  <view class="footer" wx:if="{{keyboardHeight === 0}}">
+    <text class="footer-note">对话只存本机 · 屿安是 AI 陪伴，不是医生或心理咨询师</text>
+    <view class="footer-emergency" bindtap="openEmergency">紧急时</view>
+  </view>
+
+  <!-- 长按消息的操作菜单 -->
+  <view wx:if="{{menuVisible}}" class="overlay overlay-bottom" bindtap="closeMessageMenu">
+    <view class="sheet menu-sheet" catchtap="noop">
+      <view class="menu-preview">{{menuText}}</view>
+      <view class="menu-actions">
+        <view class="menu-item" bindtap="copyMessage">
+          <text class="menu-icon">复制</text>
+          <text class="menu-label">复制文字</text>
+        </view>
+        <view class="menu-item" bindtap="saveMessageImage">
+          <text class="menu-icon">存图</text>
+          <text class="menu-label">保存为图片</text>
+        </view>
+        <view class="menu-item" bindtap="readMessage">
+          <text class="menu-icon">朗读</text>
+          <text class="menu-label">念出来</text>
+        </view>
+      </view>
+      <view class="menu-cancel" bindtap="closeMessageMenu">取消</view>
+    </view>
+  </view>
+
+  <!-- 生成分享图用的隐藏画布（不能用 display:none，否则 2d 节点取不到） -->
+  <canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+
+  <view wx:if="{{showEmergency}}" class="overlay overlay-bottom" bindtap="closeEmergency">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="sheet-title">紧急时，先找得到真人</text>
+        <view class="sheet-close" bindtap="closeEmergency">关闭</view>
+      </view>
+      <text class="sheet-desc">号码可能会变，打不通就拨 12356 或 110。先打给身边能马上过来的人，也很要紧。</text>
+      <view class="hotline-list">
+        <view wx:for="{{hotlines}}" wx:key="label" class="hotline-item">
+          <view class="hotline-info">
+            <text class="hotline-label">{{item.label}}</text>
+            <text class="hotline-note">{{item.note}}</text>
+          </view>
+          <view class="hotline-call" data-number="{{item.value}}" bindtap="callHotline">{{item.value}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

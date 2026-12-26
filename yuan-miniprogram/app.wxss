@@ -1,0 +1,38 @@
+page {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-soft: #EFECE5;
+  --ink: #2C2A26;
+  --ink-soft: #5E5A52;
+  --muted: #969084;
+  --line: #E5E0D6;
+  --accent: #5C7E82;
+  --accent-soft: #E7EFF0;
+  --warn: #B4705A;
+  --warn-soft: #FBF0EC;
+
+  /* 根背景写死为浅米色：键盘圆角处透出的即是此色，避免 iOS 出现黑色角 */
+  background-color: #F7F5F0;
+  height: 100%;
+  color: #2C2A26;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, button, input, textarea, scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  line-height: inherit;
+}
+
+button::after {
+  border: none;
+}
